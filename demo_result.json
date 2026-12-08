@@ -177,9 +177,20 @@
       ]
     }
   },
+  "same_batch_arrangement": {
+    "type": "same_lot_sealed_arrangement",
+    "container_id": "BL-07-C2",
+    "lot": "BL-07",
+    "ml": 200.0,
+    "balance_before_ml": 50.0,
+    "balance_after_ml": 250.0,
+    "sealed_ref": "SEAL-BL07-C2-20261208",
+    "note": "库方为一对已确认练习单安排的同批密封容器；按实物封条入账，不从订单估库存"
+  },
   "second_round": [
     {
       "order": "RV-101",
+      "status": "closed",
       "verdict": "办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
       "swatches": [
         {
@@ -208,7 +219,7 @@
             "A": 0.24,
             "B": 0.42
           },
-          "base_lot": "BL-08",
+          "base_lot": "BL-07",
           "strengths": {
             "A": 0.8100315463645062,
             "B": 0.8043835047248984
@@ -227,10 +238,12 @@
         "A": 0.48,
         "B": 0.84
       },
-      "base_used_ml": 100.0
+      "base_used_ml": 100.0,
+      "base_policy": "named_lot_only"
     },
     {
       "order": "RV-102",
+      "status": "closed",
       "verdict": "办结拒收：worst-case 色样超出已签色差限 ΔE00 1.5，按实际混色与耗量拒收",
       "swatches": [
         {
@@ -239,7 +252,7 @@
             "A": 0.5,
             "B": 0.42
           },
-          "base_lot": "BL-08",
+          "base_lot": "BL-07",
           "strengths": {
             "A": 1.0,
             "B": 1.0
@@ -259,7 +272,7 @@
             "A": 0.5,
             "B": 0.42
           },
-          "base_lot": "BL-08",
+          "base_lot": "BL-07",
           "strengths": {
             "A": 0.8100315463645062,
             "B": 0.8043835047248984
@@ -278,58 +291,172 @@
         "A": 1.0,
         "B": 0.84
       },
-      "base_used_ml": 100.0
+      "base_used_ml": 100.0,
+      "base_policy": "named_lot_only"
     }
   ],
   "base_ledger": [
     {
       "order": "RV-101",
       "base_lot": "BL-07",
-      "ml": 50.0
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-101",
       "base_lot": "BL-07",
-      "ml": 50.0
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-102",
       "base_lot": "BL-07",
-      "ml": 50.0
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-102",
       "base_lot": "BL-07",
-      "ml": 50.0
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-101",
       "base_lot": "BL-07",
-      "ml": 50.0
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-101",
-      "base_lot": "BL-08",
-      "ml": 50.0
+      "base_lot": "BL-07",
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-102",
-      "base_lot": "BL-08",
-      "ml": 50.0
+      "base_lot": "BL-07",
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     },
     {
       "order": "RV-102",
-      "base_lot": "BL-08",
-      "ml": 50.0
+      "base_lot": "BL-07",
+      "requested_lot": "BL-07",
+      "ml": 50.0,
+      "substituted": false
     }
   ],
   "base_lots_remaining": {
-    "BL-07": 0.0,
-    "BL-08": 100.0
+    "BL-07": 50.0,
+    "BL-08": 250.0
   },
   "dye_remaining_ml": {
     "A": 15.040000000000006,
     "B": 12.68
+  },
+  "shortage_case": {
+    "policy": "named_lot_only",
+    "initial_bl07_ml": 120.0,
+    "required_per_swatch_ml": 50.0,
+    "source_verification": {
+      "T-01": {
+        "ok": true,
+        "problems": []
+      },
+      "T-02": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    "orders": [
+      {
+        "order": "RV-101",
+        "status": "closed",
+        "verdict": "办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
+        "swatches": [
+          {
+            "tag": "nominal",
+            "doses_ml": {
+              "A": 0.24,
+              "B": 0.42
+            },
+            "base_lot": "BL-07",
+            "strengths": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "lab": [
+              86.342,
+              3.32,
+              22.886
+            ],
+            "delta_e00": 0.9703,
+            "bench": "独立比色台（自持目标色卡）",
+            "pass": true
+          },
+          {
+            "tag": "worst-case",
+            "doses_ml": {
+              "A": 0.24,
+              "B": 0.42
+            },
+            "base_lot": "BL-07",
+            "strengths": {
+              "A": 0.8100315463645062,
+              "B": 0.8043835047248984
+            },
+            "lab": [
+              87.151,
+              2.685,
+              20.548
+            ],
+            "delta_e00": 1.2594,
+            "bench": "独立比色台（自持目标色卡）",
+            "pass": true
+          }
+        ],
+        "doses_used_ml": {
+          "A": 0.48,
+          "B": 0.84
+        },
+        "base_used_ml": 100.0
+      },
+      {
+        "order": "RV-102",
+        "status": "blocked",
+        "verdict": "指定原批 BL-07 仅剩 20mL，不足下一张色样所需 50mL；该承诺标记不得换批，停止支取且不把后批记为 BL-07；已完成 0 张色样按真实台账保留",
+        "swatches": [],
+        "doses_used_ml": {},
+        "base_used_ml": 0.0
+      }
+    ],
+    "base_ledger": [
+      {
+        "order": "RV-101",
+        "base_lot": "BL-07",
+        "requested_lot": "BL-07",
+        "ml": 50.0,
+        "substituted": false
+      },
+      {
+        "order": "RV-101",
+        "base_lot": "BL-07",
+        "requested_lot": "BL-07",
+        "ml": 50.0,
+        "substituted": false
+      }
+    ],
+    "base_lots_remaining": {
+      "BL-07": 20.0,
+      "BL-08": 250.0
+    }
   },
   "tamper_checks": {
     "clean": {

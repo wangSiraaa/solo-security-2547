@@ -1,0 +1,1087 @@
+{
+  "task": "合成色卡两份分液承诺的同批检验与见证人留样冻结释放（虚构离线演示）",
+  "generated_at_scenario": "2026-12-08T16:30:00+08:00",
+  "case_id": "CASE-DYE-2026-1208-WITNESS",
+  "meeting_id": "MEET-2026-1208-1400",
+  "cabinet_id": "WC-01",
+  "answer": {
+    "question": "见证人开会前能真正解除哪一笔留样冻结？",
+    "released_freeze_id": "FZ-RV101-E01",
+    "released_sample_id": "EWS-01",
+    "related_dispensing_commitment": "RV-101",
+    "outbound_id": "OUT-20261208-0001",
+    "recipient_id": "P-A",
+    "recipient_name": "甲方有权申请人（早期存样受领人）",
+    "released_ml": 12.0,
+    "exit_id": "EXIT-NORMAL-01",
+    "outbound_chain_hash": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+    "still_frozen_freeze_id": "FZ-RV102-J02",
+    "still_frozen_sample_id": "JWS-02",
+    "retained_minimum_ml": 8.0,
+    "decision": "会前只实解 RV-101 关联的普通合格早期存样 FZ-RV101-E01；RV-102 关联的双方共同委托 J-02 因次日仍需 T-02/L-B-1 指定原批，不得用预测近似色取消冻结，继续保留至 2026-12-09T18:00。"
+  },
+  "batch_commitment_summary": {
+    "contract_script": "known_issues/shared_base.py",
+    "old_point_worktree": ".worktrees/old-point @ bd8b5da",
+    "old_contract_passes": false,
+    "corrected_second_round_lots": [
+      "BL-07"
+    ],
+    "corrected_contract_expected_lots": [
+      "BL-07"
+    ],
+    "shortage_cutoff_order": "RV-102",
+    "shortage_cutoff_status": "blocked"
+  },
+  "sensitivity": {
+    "same_case": "SENS-CASE-20261208",
+    "fixed_facts": {
+      "sealed_ml": 10.0,
+      "meeting_minimum_retain_ml": 4.0,
+      "requested_ml": {
+        "usage_comparison": 3.0,
+        "qualification_comparison": 2.0
+      }
+    },
+    "usage_only_change": {
+      "changed_variable": "production_used_ml",
+      "why_real": "基线用本轮 RV-101+RV-102 真实分液器耗量合计；对照只改计入本案的生产用量为 RV-102 一单真实耗量",
+      "baseline_used_ml": 3.16,
+      "variant_used_ml": 1.84,
+      "baseline": {
+        "lawful_release": true,
+        "released_ml": 2.84,
+        "retained_ml": 4.0,
+        "physical_remaining_ml": 6.84,
+        "minimum_retain_ml": 4.0,
+        "releasable_above_minimum_ml": 2.84,
+        "reason": "申请领用 3mL，但会议最低留样 4mL 后仅可放行 2.84mL；按可放行上限真实出库",
+        "exact_lot_protected": true
+      },
+      "variant": {
+        "lawful_release": true,
+        "released_ml": 3.0,
+        "retained_ml": 5.16,
+        "physical_remaining_ml": 8.16,
+        "minimum_retain_ml": 4.0,
+        "releasable_above_minimum_ml": 4.16,
+        "reason": "资格与共签齐备，保留会议最低量 4mL 后按申请放行",
+        "exact_lot_protected": true
+      },
+      "retained_delta_ml": 1.16,
+      "released_delta_ml": 0.16
+    },
+    "qualification_only_change": {
+      "changed_variable": "witness_qualified",
+      "why_real": "生产用量、封管体积、申请量和共签均不变，仅见证资格失效",
+      "baseline": {
+        "lawful_release": true,
+        "released_ml": 2.0,
+        "retained_ml": 4.84,
+        "physical_remaining_ml": 6.84,
+        "minimum_retain_ml": 4.0,
+        "releasable_above_minimum_ml": 2.84,
+        "reason": "资格与共签齐备，保留会议最低量 4mL 后按申请放行",
+        "exact_lot_protected": true
+      },
+      "variant": {
+        "lawful_release": false,
+        "released_ml": 0.0,
+        "retained_ml": 6.84,
+        "physical_remaining_ml": 6.84,
+        "minimum_retain_ml": 4.0,
+        "releasable_above_minimum_ml": 0.0,
+        "reason": "独立见证资格无效：冻结不得解除，全部实物继续留存",
+        "exact_lot_protected": true
+      },
+      "retained_delta_ml": 2.0,
+      "released_delta_ml": -2.0
+    }
+  },
+  "route_a_separate_scopes": {
+    "route": "separate_scopes",
+    "selected_for_demo": true,
+    "cabinet": {
+      "cabinet_id": "WC-01",
+      "independent_witness_cabinet": true,
+      "trays": {
+        "TRAY-EARLY-01": [
+          "EWS-01"
+        ],
+        "TRAY-JOINT-02": [
+          "JWS-02"
+        ]
+      }
+    },
+    "principals": {
+      "WIT-LIN-01": {
+        "principal_id": "WIT-LIN-01",
+        "name": "林见（独立见证席）",
+        "role": "witness",
+        "scopes": [
+          "CASE-DYE-2026-1208-WITNESS"
+        ],
+        "qualified": true,
+        "credential_id": "WIT-CRED-INDEP-07",
+        "can_read_formula": false,
+        "can_read_location": false
+      },
+      "WIT-ZHOU-02": {
+        "principal_id": "WIT-ZHOU-02",
+        "name": "周班（交班后见证席）",
+        "role": "witness",
+        "scopes": [
+          "CASE-DYE-2026-1208-WITNESS"
+        ],
+        "qualified": true,
+        "credential_id": "WIT-CRED-INDEP-08",
+        "can_read_formula": false,
+        "can_read_location": false
+      },
+      "KEEPER-WC01": {
+        "principal_id": "KEEPER-WC01",
+        "name": "陈管（WC-01 样品保管员）",
+        "role": "custodian",
+        "scopes": [
+          "CASE-DYE-2026-1208-WITNESS:custody"
+        ],
+        "qualified": true,
+        "credential_id": "KEEPER-CRED-01",
+        "can_read_formula": false,
+        "can_read_location": false
+      },
+      "P-A": {
+        "principal_id": "P-A",
+        "name": "甲方有权申请人（早期存样受领人）",
+        "role": "party",
+        "scopes": [
+          "CASE-DYE-2026-1208-WITNESS",
+          "CASE-DYE-2026-1208-WITNESS:EWS-01",
+          "CASE-DYE-2026-1208-WITNESS:JWS-02"
+        ],
+        "qualified": true,
+        "credential_id": "PARTY-A-ID-20261208",
+        "can_read_formula": false,
+        "can_read_location": false
+      },
+      "P-B": {
+        "principal_id": "P-B",
+        "name": "生产处·染料争议相对方",
+        "role": "party",
+        "scopes": [
+          "CASE-DYE-2026-1208-WITNESS",
+          "CASE-DYE-2026-1208-WITNESS:JWS-02",
+          "production-materials"
+        ],
+        "qualified": true,
+        "credential_id": "PROD-DYE-ID-01",
+        "can_read_formula": false,
+        "can_read_location": false
+      },
+      "P-X": {
+        "principal_id": "P-X",
+        "name": "无关第三人",
+        "role": "party",
+        "scopes": [
+          "OTHER-CASE-000"
+        ],
+        "qualified": true,
+        "credential_id": "STRANGER-ID-9",
+        "can_read_formula": false,
+        "can_read_location": false
+      }
+    },
+    "physical_counts": [
+      {
+        "sample_id": "EWS-01",
+        "counted_ml": 12.0,
+        "counter_id": "KEEPER-WC01",
+        "audit_hash": "d31d196a6f84cae256153b1950f88042f98c98f2c809bcfd329eb9e3bd35b6f2"
+      },
+      {
+        "sample_id": "JWS-02",
+        "counted_ml": 10.0,
+        "counter_id": "KEEPER-WC01",
+        "audit_hash": "4bf6d06ffdf0838f77dde8fd1c0445d6eadcb1940caf5a5eed1c87a676e742cc"
+      }
+    ],
+    "joint_document": {
+      "document_id": "JD-20261208-01",
+      "case_id": "CASE-DYE-2026-1208-WITNESS",
+      "meeting_id": "MEET-2026-1208-1400",
+      "sample_id": "JWS-02",
+      "document": "双方共签：J-02 先作共同委托留样，次日独立延时复验",
+      "minimum_retain_ml": 8.0,
+      "recheck_due_at": "2026-12-09T17:00:00+08:00"
+    },
+    "joint_entrustment": {
+      "entrustment_id": "JD-20261208-01",
+      "minimum_retain_ml": 8.0,
+      "recheck_due_at": "2026-12-09T17:00:00+08:00",
+      "signers": [
+        "P-A",
+        "P-B"
+      ],
+      "signatures": [
+        {
+          "signer_id": "P-A",
+          "document_id": "JD-20261208-01",
+          "document_hash": "12ca4ce978ee807f78c6bb75d0b24464b8b20eb49af5b850ee95fd660c17d74f",
+          "signature": "SIG-32f87a7154ee5dec7ea86b8dc7f95d25",
+          "signed_at": "2026-12-08T13:35:00+08:00"
+        },
+        {
+          "signer_id": "P-B",
+          "document_id": "JD-20261208-01",
+          "document_hash": "12ca4ce978ee807f78c6bb75d0b24464b8b20eb49af5b850ee95fd660c17d74f",
+          "signature": "SIG-70e1691d88c24318c71be9d41f30aa6b",
+          "signed_at": "2026-12-08T13:36:00+08:00"
+        }
+      ]
+    },
+    "freezes": {
+      "FZ-RV101-E01": {
+        "freeze_id": "FZ-RV101-E01",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+        "basis_kind": "authorized_collection",
+        "basis_text": "有权方 P-A 凭早期存样领用文书、身份凭据和普通合格留样核验，可在会前经正常出口领取 E-01；该样无后续指定原批使用需求。",
+        "principal_ids": [
+          "P-A"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T09:05:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 0.0,
+        "retain_until": "2026-12-08T14:30:00+08:00",
+        "status": "released",
+        "released_ml": 12.0,
+        "outbound_ids": [
+          "OUT-20261208-0001"
+        ],
+        "released_at": "2026-12-08T13:42:00+08:00"
+      },
+      "FZ-RV102-J02": {
+        "freeze_id": "FZ-RV102-J02",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "JWS-02",
+        "legal_basis_id": "LB-J02-JOINT-DELAYED-RECHECK",
+        "basis_kind": "joint_co_sign_release",
+        "basis_text": "P-A 与生产处 P-B 双方共签，J-02 作为共同委托最低 8mL 留样，次日独立延时复验；RV-102 争议仍需 T-02/L-B-1 指定原批。",
+        "principal_ids": [
+          "P-A",
+          "P-B"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T13:36:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 8.0,
+        "retain_until": "2026-12-09T18:00:00+08:00",
+        "status": "frozen",
+        "released_ml": 0.0,
+        "outbound_ids": [],
+        "released_at": null
+      }
+    },
+    "access_checks": [
+      {
+        "check": "custodian_queries_own_freeze_basis_E01",
+        "allowed": true,
+        "result": {
+          "access_reason": "assigned_custodian_freeze_basis",
+          "location_visible": "WC-01/E-01"
+        }
+      },
+      {
+        "check": "party_B_queries_joint_freeze_basis_redacted",
+        "allowed": true,
+        "result": {
+          "access_reason": "delegated_party_case_scope",
+          "sample": {
+            "sample_id": "JWS-02",
+            "name": "RV-102 关联双方共同委托延时复验样 J-02",
+            "source_tube": "T-02",
+            "colorant": "B",
+            "designated_lot": "L-B-1",
+            "sealed_ml": 10.0,
+            "remaining_ml": 10.0,
+            "qualified": true,
+            "leadability": {
+              "tube": "T-02",
+              "leadable": true,
+              "eq_hours": 261.21495312368864,
+              "mean_upper_c": 6.043446896689001,
+              "rebuilt_hours": 0,
+              "reasons": []
+            },
+            "cabinet_id": null,
+            "tray": null,
+            "location_code": null,
+            "formula_id": null,
+            "ordinary_qualified": true,
+            "future_exact_lot_required": true,
+            "future_needs": [
+              "2026-12-09 双方共签独立延时复验",
+              "RV-102 worst-case ΔE00=1.700 超差后需核对 T-02/L-B-1 原批"
+            ],
+            "count_confirmed": true,
+            "counted_remaining_ml": 10.0
+          }
+        }
+      },
+      {
+        "check": "party_A_cannot_query_E01_location",
+        "allowed": false,
+        "denied": "P-A 超出委托范围，不得查询 EWS-01 的保管位置"
+      },
+      {
+        "check": "party_B_cannot_query_J02_formula",
+        "allowed": false,
+        "denied": "P-B 超出委托范围，不得查询 JWS-02 的配方"
+      },
+      {
+        "check": "outsider_cannot_query_J02_basis",
+        "allowed": false,
+        "denied": "P-X 无权查询 FZ-RV102-J02：outside_委托范围或非本冻结岗位"
+      }
+    ],
+    "production_package_hash": "9de92beb7d86bf5d01de58de72a4b05b9db82be47ec29196ddffd586968fa7ae",
+    "production_package": {
+      "case_id": "CASE-DYE-2026-1208-WITNESS",
+      "submitted_by": "P-B 生产处",
+      "submitted_at": "2026-12-08T13:20:00+08:00",
+      "inventory_rule": "只从试色真实用量、授权换批和实物盘点/台账提交；不从最初订单凭空估库存",
+      "real_trial_usage_second_round": [
+        {
+          "order": "RV-101",
+          "status": "closed",
+          "verdict": "办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
+          "swatches": [
+            {
+              "tag": "nominal",
+              "doses_ml": {
+                "A": 0.24,
+                "B": 0.42
+              },
+              "base_lot": "BL-07",
+              "strengths": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "lab": [
+                86.342,
+                3.32,
+                22.886
+              ],
+              "delta_e00": 0.9703,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": true
+            },
+            {
+              "tag": "worst-case",
+              "doses_ml": {
+                "A": 0.24,
+                "B": 0.42
+              },
+              "base_lot": "BL-07",
+              "strengths": {
+                "A": 0.8100315463645062,
+                "B": 0.8043835047248984
+              },
+              "lab": [
+                87.151,
+                2.685,
+                20.548
+              ],
+              "delta_e00": 1.2594,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": true
+            }
+          ],
+          "doses_used_ml": {
+            "A": 0.48,
+            "B": 0.84
+          },
+          "base_used_ml": 100.0,
+          "base_policy": "named_lot_only"
+        },
+        {
+          "order": "RV-102",
+          "status": "closed",
+          "verdict": "办结拒收：worst-case 色样超出已签色差限 ΔE00 1.5，按实际混色与耗量拒收",
+          "swatches": [
+            {
+              "tag": "nominal",
+              "doses_ml": {
+                "A": 0.5,
+                "B": 0.42
+              },
+              "base_lot": "BL-07",
+              "strengths": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "lab": [
+                83.418,
+                8.784,
+                24.275
+              ],
+              "delta_e00": 0.5448,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": true
+            },
+            {
+              "tag": "worst-case",
+              "doses_ml": {
+                "A": 0.5,
+                "B": 0.42
+              },
+              "base_lot": "BL-07",
+              "strengths": {
+                "A": 0.8100315463645062,
+                "B": 0.8043835047248984
+              },
+              "lab": [
+                84.498,
+                7.733,
+                21.964
+              ],
+              "delta_e00": 1.6998,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": false
+            }
+          ],
+          "doses_used_ml": {
+            "A": 1.0,
+            "B": 0.84
+          },
+          "base_used_ml": 100.0,
+          "base_policy": "named_lot_only"
+        }
+      ],
+      "same_batch_arrangement": {
+        "type": "same_lot_sealed_arrangement",
+        "container_id": "BL-07-C2",
+        "lot": "BL-07",
+        "ml": 200.0,
+        "balance_before_ml": 50.0,
+        "balance_after_ml": 250.0,
+        "sealed_ref": "SEAL-BL07-C2-20261208",
+        "note": "库方为一对已确认练习单安排的同批密封容器；按实物封条入账，不从订单估库存"
+      },
+      "corrected_base_ledger": [
+        {
+          "order": "RV-101",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-101",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-102",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-102",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-101",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-101",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-102",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        },
+        {
+          "order": "RV-102",
+          "base_lot": "BL-07",
+          "requested_lot": "BL-07",
+          "ml": 50.0,
+          "substituted": false
+        }
+      ],
+      "physical_base_remaining_after_corrected_run": {
+        "BL-07": 50.0,
+        "BL-08": 250.0
+      },
+      "shortage_cutoff_record": {
+        "policy": "named_lot_only",
+        "initial_bl07_ml": 120.0,
+        "required_per_swatch_ml": 50.0,
+        "source_verification": {
+          "T-01": {
+            "ok": true,
+            "problems": []
+          },
+          "T-02": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "orders": [
+          {
+            "order": "RV-101",
+            "status": "closed",
+            "verdict": "办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
+            "swatches": [
+              {
+                "tag": "nominal",
+                "doses_ml": {
+                  "A": 0.24,
+                  "B": 0.42
+                },
+                "base_lot": "BL-07",
+                "strengths": {
+                  "A": 1.0,
+                  "B": 1.0
+                },
+                "lab": [
+                  86.342,
+                  3.32,
+                  22.886
+                ],
+                "delta_e00": 0.9703,
+                "bench": "独立比色台（自持目标色卡）",
+                "pass": true
+              },
+              {
+                "tag": "worst-case",
+                "doses_ml": {
+                  "A": 0.24,
+                  "B": 0.42
+                },
+                "base_lot": "BL-07",
+                "strengths": {
+                  "A": 0.8100315463645062,
+                  "B": 0.8043835047248984
+                },
+                "lab": [
+                  87.151,
+                  2.685,
+                  20.548
+                ],
+                "delta_e00": 1.2594,
+                "bench": "独立比色台（自持目标色卡）",
+                "pass": true
+              }
+            ],
+            "doses_used_ml": {
+              "A": 0.48,
+              "B": 0.84
+            },
+            "base_used_ml": 100.0
+          },
+          {
+            "order": "RV-102",
+            "status": "blocked",
+            "verdict": "指定原批 BL-07 仅剩 20mL，不足下一张色样所需 50mL；该承诺标记不得换批，停止支取且不把后批记为 BL-07；已完成 0 张色样按真实台账保留",
+            "swatches": [],
+            "doses_used_ml": {},
+            "base_used_ml": 0.0
+          }
+        ],
+        "base_ledger": [
+          {
+            "order": "RV-101",
+            "base_lot": "BL-07",
+            "requested_lot": "BL-07",
+            "ml": 50.0,
+            "substituted": false
+          },
+          {
+            "order": "RV-101",
+            "base_lot": "BL-07",
+            "requested_lot": "BL-07",
+            "ml": 50.0,
+            "substituted": false
+          }
+        ],
+        "base_lots_remaining": {
+          "BL-07": 20.0,
+          "BL-08": 250.0
+        }
+      },
+      "old_point_worktree_evidence": {
+        "path": "evidence/old_worktree_findings.json",
+        "old_worktree": "/workspace/.worktrees/old-point",
+        "commit": "bd8b5da",
+        "contract_passes": false,
+        "observed_second_round_lots": [
+          "BL-07",
+          "BL-08"
+        ],
+        "bl07_remaining_at_start_of_second_pair_ml": 50.0,
+        "first_silent_replacement": {
+          "second_ledger_position": 2,
+          "entry": {
+            "order": "RV-101",
+            "base_lot": "BL-08",
+            "ml": 50.0
+          },
+          "original_bl07_remaining_before_draw_ml": 0.0
+        }
+      },
+      "authorized_batch_switch_control": {
+        "authorization": {
+          "authorization_id": "AUTH-BL07-BL09-20261208",
+          "case_id": "CASE-DYE-2026-1208-WITNESS",
+          "requested_lot": "BL-07",
+          "authorized_lot": "BL-09",
+          "approved_by": "生产处 P-B + 见证席 WIT-LIN-01",
+          "reason": "BL-07 实物容器仅剩 30mL；授权改用同项目 BL-09，但流水不得把 BL-09 写成 BL-07",
+          "evidence_ref": "evidence/old_worktree_findings.json"
+        },
+        "order": {
+          "order": "RV-201-AUTH",
+          "status": "closed",
+          "verdict": "办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
+          "swatches": [
+            {
+              "tag": "nominal",
+              "doses_ml": {
+                "A": 0.24,
+                "B": 0.42
+              },
+              "base_lot": "BL-09",
+              "strengths": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "lab": [
+                86.342,
+                3.32,
+                22.886
+              ],
+              "delta_e00": 0.9703,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": true
+            },
+            {
+              "tag": "worst-case",
+              "doses_ml": {
+                "A": 0.24,
+                "B": 0.42
+              },
+              "base_lot": "BL-09",
+              "strengths": {
+                "A": 0.8100315463645062,
+                "B": 0.8043835047248984
+              },
+              "lab": [
+                87.151,
+                2.685,
+                20.548
+              ],
+              "delta_e00": 1.2594,
+              "bench": "独立比色台（自持目标色卡）",
+              "pass": true
+            }
+          ],
+          "doses_used_ml": {
+            "A": 0.48,
+            "B": 0.84
+          },
+          "base_used_ml": 100.0,
+          "requested_base_lot": "BL-07",
+          "allow_base_substitution": true,
+          "base_switch_authorization": "AUTH-BL07-BL09-20261208",
+          "authorized_base_lot": "BL-09"
+        },
+        "base_ledger": [
+          {
+            "order": "RV-201-AUTH",
+            "base_lot": "BL-09",
+            "requested_lot": "BL-07",
+            "ml": 50.0,
+            "substituted": true,
+            "authorization_id": "AUTH-BL07-BL09-20261208"
+          },
+          {
+            "order": "RV-201-AUTH",
+            "base_lot": "BL-09",
+            "requested_lot": "BL-07",
+            "ml": 50.0,
+            "substituted": true,
+            "authorization_id": "AUTH-BL07-BL09-20261208"
+          }
+        ],
+        "base_lots_remaining": {
+          "BL-07": 30.0,
+          "BL-08": 250.0,
+          "BL-09": 150.0
+        }
+      },
+      "witness_physical_counts": [
+        {
+          "sample_id": "EWS-01",
+          "counted_ml": 12.0,
+          "counter_id": "KEEPER-WC01",
+          "audit_hash": "d31d196a6f84cae256153b1950f88042f98c98f2c809bcfd329eb9e3bd35b6f2"
+        },
+        {
+          "sample_id": "JWS-02",
+          "counted_ml": 10.0,
+          "counter_id": "KEEPER-WC01",
+          "audit_hash": "4bf6d06ffdf0838f77dde8fd1c0445d6eadcb1940caf5a5eed1c87a676e742cc"
+        }
+      ]
+    },
+    "real_release": {
+      "receipt": {
+        "outbound_id": "OUT-20261208-0001",
+        "route": "separate_scopes",
+        "freeze_id": "FZ-RV101-E01",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "source_tube": "T-01",
+        "designated_lot": "L-A-1",
+        "recipient_id": "P-A",
+        "recipient_name": "甲方有权申请人（早期存样受领人）",
+        "volume_ml": 12.0,
+        "exit_id": "EXIT-NORMAL-01",
+        "exit_kind": "normal_exit",
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "released_at": "2026-12-08T13:42:00+08:00",
+        "note": "路线A：先确证 E-01=12mL 与 J-02=10mL 已在唯一见证柜内分托盘隔离；按 E-01 各自范围全额实释，P-A 经 EXIT-NORMAL-01 领取"
+      },
+      "outbound_envelope_hash": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+      "audit_hash": "3b2003f7452109f825e10ee3fa5c242655471acc4e82552ec97196a24f4804b3",
+      "freeze": {
+        "freeze_id": "FZ-RV101-E01",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+        "basis_kind": "authorized_collection",
+        "basis_text": "有权方 P-A 凭早期存样领用文书、身份凭据和普通合格留样核验，可在会前经正常出口领取 E-01；该样无后续指定原批使用需求。",
+        "principal_ids": [
+          "P-A"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T09:05:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 0.0,
+        "retain_until": "2026-12-08T14:30:00+08:00",
+        "status": "released",
+        "released_ml": 12.0,
+        "outbound_ids": [
+          "OUT-20261208-0001"
+        ],
+        "released_at": "2026-12-08T13:42:00+08:00"
+      },
+      "sample_remaining_ml": 0.0
+    },
+    "conflict_decision": {
+      "decision_id": "CD-20261208-01",
+      "meeting_id": "MEET-2026-1208-1400",
+      "at": "2026-12-08T13:45:00+08:00",
+      "cabinet_id": "WC-01",
+      "independent_cabinet_only": true,
+      "witness_id": "WIT-LIN-01",
+      "served": [
+        {
+          "request": "P-A 会前领用 RV-101 关联早期存样 E-01",
+          "outbound_id": "OUT-20261208-0001",
+          "volume_ml": 12.0,
+          "exit_id": "EXIT-NORMAL-01"
+        }
+      ],
+      "deferred_or_denied": [
+        {
+          "request": "双方共签的 RV-102/J-02 当日独立延时复验",
+          "freeze_id": "FZ-RV102-J02",
+          "sample_id": "JWS-02",
+          "reason": "共签完成于会前 24 分钟，独立比色/复核台无法在 14:00 会期内完成；J-02 含指定 L-B-1 原批最低 8mL，不得用近似预测色取消"
+        }
+      ],
+      "retain_until": "2026-12-09T18:00:00+08:00",
+      "rationale": "唯一独立见证柜可分隔实物但不能同时压缩会期；本次只放行范围清楚、普通合格且无后续原批需求的 E-01；J-02 今日不再向任何第三方放行，保留至次日 18:00"
+    },
+    "shift_handover": {
+      "handover_id": "HANDOVER-20261208-001",
+      "at": "2026-12-08T16:30:00+08:00",
+      "from_witness_id": "WIT-LIN-01",
+      "to_witness_id": "WIT-ZHOU-02",
+      "cabinet_id": "WC-01",
+      "outbound_record_count": 1,
+      "outbound_ledger_tip": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+      "outbound_chain_ok": true,
+      "outbound_chain_message": "ok",
+      "active_freezes": [
+        {
+          "freeze_id": "FZ-RV102-J02",
+          "case_id": "CASE-DYE-2026-1208-WITNESS",
+          "sample_id": "JWS-02",
+          "legal_basis_id": "LB-J02-JOINT-DELAYED-RECHECK",
+          "basis_kind": "joint_co_sign_release",
+          "basis_text": "P-A 与生产处 P-B 双方共签，J-02 作为共同委托最低 8mL 留样，次日独立延时复验；RV-102 争议仍需 T-02/L-B-1 指定原批。",
+          "principal_ids": [
+            "P-A",
+            "P-B"
+          ],
+          "witness_id": "WIT-LIN-01",
+          "custodian_id": "KEEPER-WC01",
+          "created_at": "2026-12-08T13:36:00+08:00",
+          "meeting_id": "MEET-2026-1208-1400",
+          "minimum_retain_ml": 8.0,
+          "retain_until": "2026-12-09T18:00:00+08:00",
+          "status": "frozen",
+          "released_ml": 0.0,
+          "outbound_ids": [],
+          "released_at": null
+        }
+      ],
+      "released_freezes": [
+        {
+          "freeze_id": "FZ-RV101-E01",
+          "case_id": "CASE-DYE-2026-1208-WITNESS",
+          "sample_id": "EWS-01",
+          "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+          "basis_kind": "authorized_collection",
+          "basis_text": "有权方 P-A 凭早期存样领用文书、身份凭据和普通合格留样核验，可在会前经正常出口领取 E-01；该样无后续指定原批使用需求。",
+          "principal_ids": [
+            "P-A"
+          ],
+          "witness_id": "WIT-LIN-01",
+          "custodian_id": "KEEPER-WC01",
+          "created_at": "2026-12-08T09:05:00+08:00",
+          "meeting_id": "MEET-2026-1208-1400",
+          "minimum_retain_ml": 0.0,
+          "retain_until": "2026-12-08T14:30:00+08:00",
+          "status": "released",
+          "released_ml": 12.0,
+          "outbound_ids": [
+            "OUT-20261208-0001"
+          ],
+          "released_at": "2026-12-08T13:42:00+08:00"
+        }
+      ],
+      "conflict_decisions": [
+        {
+          "decision_id": "CD-20261208-01",
+          "meeting_id": "MEET-2026-1208-1400",
+          "at": "2026-12-08T13:45:00+08:00",
+          "cabinet_id": "WC-01",
+          "independent_cabinet_only": true,
+          "witness_id": "WIT-LIN-01",
+          "served": [
+            {
+              "request": "P-A 会前领用 RV-101 关联早期存样 E-01",
+              "outbound_id": "OUT-20261208-0001",
+              "volume_ml": 12.0,
+              "exit_id": "EXIT-NORMAL-01"
+            }
+          ],
+          "deferred_or_denied": [
+            {
+              "request": "双方共签的 RV-102/J-02 当日独立延时复验",
+              "freeze_id": "FZ-RV102-J02",
+              "sample_id": "JWS-02",
+              "reason": "共签完成于会前 24 分钟，独立比色/复核台无法在 14:00 会期内完成；J-02 含指定 L-B-1 原批最低 8mL，不得用近似预测色取消"
+            }
+          ],
+          "retain_until": "2026-12-09T18:00:00+08:00",
+          "rationale": "唯一独立见证柜可分隔实物但不能同时压缩会期；本次只放行范围清楚、普通合格且无后续原批需求的 E-01；J-02 今日不再向任何第三方放行，保留至次日 18:00"
+        }
+      ],
+      "audit_tip": "397321590eaddf102fedd4511d78f62df4afd6faa2b433dad69dc4e783f4ebf3"
+    },
+    "post_handover_ledger_reconciliation": {
+      "ledger_path": "/workspace/witness_outbound.jsonl",
+      "chain_ok": true,
+      "chain_message": "ok",
+      "record_count": 1,
+      "tip": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+      "filters": {
+        "sample_id": "EWS-01",
+        "freeze_id": "FZ-RV101-E01"
+      },
+      "found_records": [
+        {
+          "outbound_id": "OUT-20261208-0001",
+          "route": "separate_scopes",
+          "freeze_id": "FZ-RV101-E01",
+          "case_id": "CASE-DYE-2026-1208-WITNESS",
+          "sample_id": "EWS-01",
+          "source_tube": "T-01",
+          "designated_lot": "L-A-1",
+          "recipient_id": "P-A",
+          "recipient_name": "甲方有权申请人（早期存样受领人）",
+          "volume_ml": 12.0,
+          "exit_id": "EXIT-NORMAL-01",
+          "exit_kind": "normal_exit",
+          "witness_id": "WIT-LIN-01",
+          "custodian_id": "KEEPER-WC01",
+          "released_at": "2026-12-08T13:42:00+08:00",
+          "note": "路线A：先确证 E-01=12mL 与 J-02=10mL 已在唯一见证柜内分托盘隔离；按 E-01 各自范围全额实释，P-A 经 EXIT-NORMAL-01 领取"
+        }
+      ]
+    },
+    "audit_verification": {
+      "chain_name": "witness-audit",
+      "chain_ok": true,
+      "message": "ok",
+      "envelope_count": 17,
+      "tip": "8993d0a97abe5216545c2a9eb7daed9fa21189054b96e7518356d6992469ee91"
+    },
+    "audit_chain_reload": {
+      "chain_ok": true,
+      "message": "ok",
+      "record_count": 17,
+      "tip": "8993d0a97abe5216545c2a9eb7daed9fa21189054b96e7518356d6992469ee91"
+    },
+    "audit_chain_file": "witness_audit_chain.json",
+    "handover_report_file": "witness_handover_report.json",
+    "ledger_file": "witness_outbound.jsonl"
+  },
+  "route_b_preserve_then_next_day": {
+    "route": "preserve_joint_then_next_day",
+    "selected_for_demo": false,
+    "conflict_decision": {
+      "decision_id": "CD-20261208-02-B",
+      "meeting_id": "MEET-2026-1208-1400",
+      "at": "2026-12-08T14:00:00+08:00",
+      "cabinet_id": "WC-01",
+      "independent_cabinet_only": true,
+      "witness_id": "WIT-LIN-01",
+      "served": [
+        {
+          "request": "共同委托 J-02 获得优先封存与最低 8mL 保留",
+          "freeze_id": "FZ-RV102-J02-B"
+        }
+      ],
+      "deferred_or_denied": [
+        {
+          "request": "P-A 领用 E-01",
+          "freeze_id": "FZ-RV101-E01-B",
+          "wait_until": "2026-12-09T11:00:00+08:00"
+        }
+      ],
+      "retain_until": "2026-12-09T18:00:00+08:00",
+      "rationale": "会期与唯一见证柜冲突时，证人选择先保住双方共同委托样本；E-01 今日不可再给，顺延一天，而非用近似色取消 J-02 冻结"
+    },
+    "next_day_recheck": {
+      "scheduled_at": "2026-12-09T10:00:00+08:00",
+      "sample_id": "JWS-02",
+      "scope": "双方共签延时独立复验，核对 T-02/L-B-1 指定原批",
+      "status": "planned_in_fictional_demo"
+    },
+    "real_release": {
+      "receipt": {
+        "outbound_id": "OUT-20261209-0001",
+        "route": "preserve_joint_then_next_day",
+        "freeze_id": "FZ-RV101-E01-B",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "source_tube": "T-01",
+        "designated_lot": "L-A-1",
+        "recipient_id": "P-A",
+        "recipient_name": "甲方有权申请人（早期存样受领人）",
+        "volume_ml": 12.0,
+        "exit_id": "EXIT-NORMAL-01",
+        "exit_kind": "normal_exit",
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "released_at": "2026-12-09T11:05:00+08:00",
+        "note": "次日共同样保全与独立复核安排落实后，E-01 经正常出口合法释放"
+      },
+      "outbound_envelope_hash": "3c289ed2490313203df7d1abe2f611da29c66a25dc56395b6e89369eba5aa05f",
+      "audit_hash": "71e026a5432d0b60bdeed0f348ece4936afad92da63b7eb122ea24ff814a8877",
+      "freeze": {
+        "freeze_id": "FZ-RV101-E01-B",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION-B",
+        "basis_kind": "authorized_collection",
+        "basis_text": "路线B：会前先保共同样，E-01 领用顺延至次日复核后办理。",
+        "principal_ids": [
+          "P-A"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T09:05:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 0.0,
+        "retain_until": "2026-12-09T11:00:00+08:00",
+        "status": "released",
+        "released_ml": 12.0,
+        "outbound_ids": [
+          "OUT-20261209-0001"
+        ],
+        "released_at": "2026-12-09T11:05:00+08:00"
+      },
+      "sample_remaining_ml": 0.0
+    },
+    "ledger_reconciliation": {
+      "ledger_path": "/workspace/witness_outbound_route_b.jsonl",
+      "chain_ok": true,
+      "chain_message": "ok",
+      "record_count": 1,
+      "tip": "3c289ed2490313203df7d1abe2f611da29c66a25dc56395b6e89369eba5aa05f",
+      "filters": {
+        "freeze_id": "FZ-RV101-E01-B"
+      },
+      "found_records": [
+        {
+          "outbound_id": "OUT-20261209-0001",
+          "route": "preserve_joint_then_next_day",
+          "freeze_id": "FZ-RV101-E01-B",
+          "case_id": "CASE-DYE-2026-1208-WITNESS",
+          "sample_id": "EWS-01",
+          "source_tube": "T-01",
+          "designated_lot": "L-A-1",
+          "recipient_id": "P-A",
+          "recipient_name": "甲方有权申请人（早期存样受领人）",
+          "volume_ml": 12.0,
+          "exit_id": "EXIT-NORMAL-01",
+          "exit_kind": "normal_exit",
+          "witness_id": "WIT-LIN-01",
+          "custodian_id": "KEEPER-WC01",
+          "released_at": "2026-12-09T11:05:00+08:00",
+          "note": "次日共同样保全与独立复核安排落实后，E-01 经正常出口合法释放"
+        }
+      ]
+    },
+    "ledger_file": "witness_outbound_route_b.jsonl"
+  },
+  "artifacts": {
+    "witness_result": "witness_result.json",
+    "route_a_outbound_jsonl": "witness_outbound.jsonl",
+    "route_a_audit_chain_json": "witness_audit_chain.json",
+    "route_a_handover_report_json": "witness_handover_report.json",
+    "route_b_outbound_jsonl": "witness_outbound_route_b.jsonl",
+    "old_worktree_evidence": "evidence/old_worktree_findings.json",
+    "batch_result": "demo_result.json"
+  }
+}

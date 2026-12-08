@@ -1,0 +1,426 @@
+{
+  "chain_name": "witness-audit",
+  "verification": {
+    "chain_name": "witness-audit",
+    "chain_ok": true,
+    "message": "ok",
+    "envelope_count": 17,
+    "tip": "8993d0a97abe5216545c2a9eb7daed9fa21189054b96e7518356d6992469ee91"
+  },
+  "envelopes": [
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "WIT-LIN-01",
+            "name": "林见（独立见证席）",
+            "role": "witness",
+            "scopes": [
+              "CASE-DYE-2026-1208-WITNESS"
+            ],
+            "qualified": true,
+            "credential_id": "WIT-CRED-INDEP-07",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "GENESIS"
+      },
+      "hash": "6fd23b98f91d1384f72be7423879590a53ded89542a07245d0de2e2c3a87a672"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "WIT-ZHOU-02",
+            "name": "周班（交班后见证席）",
+            "role": "witness",
+            "scopes": [
+              "CASE-DYE-2026-1208-WITNESS"
+            ],
+            "qualified": true,
+            "credential_id": "WIT-CRED-INDEP-08",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "6fd23b98f91d1384f72be7423879590a53ded89542a07245d0de2e2c3a87a672"
+      },
+      "hash": "9fe9435eebc87a862d34f8e1a9440bb70a8679781fc6f5e9dd39755c52442037"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "KEEPER-WC01",
+            "name": "陈管（WC-01 样品保管员）",
+            "role": "custodian",
+            "scopes": [
+              "CASE-DYE-2026-1208-WITNESS:custody"
+            ],
+            "qualified": true,
+            "credential_id": "KEEPER-CRED-01",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "9fe9435eebc87a862d34f8e1a9440bb70a8679781fc6f5e9dd39755c52442037"
+      },
+      "hash": "31b767602265747b74b00114dc92e62b0e99422de0123828985014cc4f2f6bef"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "P-A",
+            "name": "甲方有权申请人（早期存样受领人）",
+            "role": "party",
+            "scopes": [
+              "CASE-DYE-2026-1208-WITNESS",
+              "CASE-DYE-2026-1208-WITNESS:EWS-01",
+              "CASE-DYE-2026-1208-WITNESS:JWS-02"
+            ],
+            "qualified": true,
+            "credential_id": "PARTY-A-ID-20261208",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "31b767602265747b74b00114dc92e62b0e99422de0123828985014cc4f2f6bef"
+      },
+      "hash": "3474d912be6a41512666f26855bf6e66d8ee1780a457d4a32e0e54aadc52d843"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "P-B",
+            "name": "生产处·染料争议相对方",
+            "role": "party",
+            "scopes": [
+              "CASE-DYE-2026-1208-WITNESS",
+              "CASE-DYE-2026-1208-WITNESS:JWS-02",
+              "production-materials"
+            ],
+            "qualified": true,
+            "credential_id": "PROD-DYE-ID-01",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "3474d912be6a41512666f26855bf6e66d8ee1780a457d4a32e0e54aadc52d843"
+      },
+      "hash": "6981ab0b66583f4f83913a581d522b9a10b591798f6d6f2c6125945ba21d11eb"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "principal-registered",
+          "principal": {
+            "principal_id": "P-X",
+            "name": "无关第三人",
+            "role": "party",
+            "scopes": [
+              "OTHER-CASE-000"
+            ],
+            "qualified": true,
+            "credential_id": "STRANGER-ID-9",
+            "can_read_formula": false,
+            "can_read_location": false
+          }
+        },
+        "prev_hash": "6981ab0b66583f4f83913a581d522b9a10b591798f6d6f2c6125945ba21d11eb"
+      },
+      "hash": "faf084e7689b1a96006123124ee0a8cd66cf888a83e60932205093aa32d0a914"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "sample-registered",
+          "sample_id": "EWS-01",
+          "source_tube": "T-01",
+          "designated_lot": "L-A-1",
+          "sealed_ml": 12.0,
+          "cabinet": "WC-01"
+        },
+        "prev_hash": "faf084e7689b1a96006123124ee0a8cd66cf888a83e60932205093aa32d0a914"
+      },
+      "hash": "f0b78921cc35e7c4c6bda5f0792d88595fb69c1ef08a51f7e4c86978a86c35b1"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "sample-registered",
+          "sample_id": "JWS-02",
+          "source_tube": "T-02",
+          "designated_lot": "L-B-1",
+          "sealed_ml": 10.0,
+          "cabinet": "WC-01"
+        },
+        "prev_hash": "f0b78921cc35e7c4c6bda5f0792d88595fb69c1ef08a51f7e4c86978a86c35b1"
+      },
+      "hash": "5310959e5ef28861cf14f68e2890f6e5ae19f379bddc4851bfb529f604b99b05"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "physical-count-confirmed",
+          "at": "2026-12-08T13:25:00+08:00",
+          "sample_id": "EWS-01",
+          "counted_ml": 12.0,
+          "counter_id": "KEEPER-WC01"
+        },
+        "prev_hash": "5310959e5ef28861cf14f68e2890f6e5ae19f379bddc4851bfb529f604b99b05"
+      },
+      "hash": "d31d196a6f84cae256153b1950f88042f98c98f2c809bcfd329eb9e3bd35b6f2"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "physical-count-confirmed",
+          "at": "2026-12-08T13:26:00+08:00",
+          "sample_id": "JWS-02",
+          "counted_ml": 10.0,
+          "counter_id": "KEEPER-WC01"
+        },
+        "prev_hash": "d31d196a6f84cae256153b1950f88042f98c98f2c809bcfd329eb9e3bd35b6f2"
+      },
+      "hash": "4bf6d06ffdf0838f77dde8fd1c0445d6eadcb1940caf5a5eed1c87a676e742cc"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "joint-entrustment-created",
+          "at": "2026-12-08T13:36:00+08:00",
+          "entrustment_id": "JD-20261208-01",
+          "signers": [
+            "P-A",
+            "P-B"
+          ],
+          "minimum_retain_ml": 8.0,
+          "recheck_due_at": "2026-12-09T17:00:00+08:00"
+        },
+        "prev_hash": "4bf6d06ffdf0838f77dde8fd1c0445d6eadcb1940caf5a5eed1c87a676e742cc"
+      },
+      "hash": "5d00d5e46fa83cd5b55d5303e70535cbf40808b7d6aeafc835be49288add4464"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "freeze-created",
+          "at": "2026-12-08T09:05:00+08:00",
+          "freeze_id": "FZ-RV101-E01",
+          "sample_id": "EWS-01",
+          "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+          "basis_hash": "fdc0bf28f14f3cf5ce7a6014e07f43b6a5f1a589d5ce34a381229ae3793571b2",
+          "minimum_retain_ml": 0.0,
+          "retain_until": "2026-12-08T14:30:00+08:00",
+          "principal_ids": [
+            "P-A"
+          ],
+          "witness_id": "WIT-LIN-01"
+        },
+        "prev_hash": "5d00d5e46fa83cd5b55d5303e70535cbf40808b7d6aeafc835be49288add4464"
+      },
+      "hash": "b404e3a1cd43e2cd1158aebdc51a0df9448fc504d7bcfcd945800e441d6652ee"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "freeze-created",
+          "at": "2026-12-08T13:36:00+08:00",
+          "freeze_id": "FZ-RV102-J02",
+          "sample_id": "JWS-02",
+          "legal_basis_id": "LB-J02-JOINT-DELAYED-RECHECK",
+          "basis_hash": "ccb70cb1a289521e5921ab18dfcccc0d696dfef4371c21490d7ecfdc3fee4b78",
+          "minimum_retain_ml": 8.0,
+          "retain_until": "2026-12-09T18:00:00+08:00",
+          "principal_ids": [
+            "P-A",
+            "P-B"
+          ],
+          "witness_id": "WIT-LIN-01"
+        },
+        "prev_hash": "b404e3a1cd43e2cd1158aebdc51a0df9448fc504d7bcfcd945800e441d6652ee"
+      },
+      "hash": "6e6545479788106ae0dcf9d47e865e695f0e207d815bc990dafa96ebeff0dcf3"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "production-materials-submitted",
+          "package_hash": "9de92beb7d86bf5d01de58de72a4b05b9db82be47ec29196ddffd586968fa7ae",
+          "material_keys": [
+            "case_id",
+            "submitted_by",
+            "submitted_at",
+            "inventory_rule",
+            "real_trial_usage_second_round",
+            "same_batch_arrangement",
+            "corrected_base_ledger",
+            "physical_base_remaining_after_corrected_run",
+            "shortage_cutoff_record",
+            "old_point_worktree_evidence",
+            "authorized_batch_switch_control",
+            "witness_physical_counts"
+          ]
+        },
+        "prev_hash": "6e6545479788106ae0dcf9d47e865e695f0e207d815bc990dafa96ebeff0dcf3"
+      },
+      "hash": "e8c37b045d6240ec603d1b53eba046973181da17cb4842fb7a483e35c6185b27"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "sample-released-through-normal-exit",
+          "at": "2026-12-08T13:42:00+08:00",
+          "outbound_id": "OUT-20261208-0001",
+          "freeze_id": "FZ-RV101-E01",
+          "sample_id": "EWS-01",
+          "volume_ml": 12.0,
+          "recipient_id": "P-A",
+          "exit_id": "EXIT-NORMAL-01",
+          "outbound_chain_hash": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231"
+        },
+        "prev_hash": "e8c37b045d6240ec603d1b53eba046973181da17cb4842fb7a483e35c6185b27"
+      },
+      "hash": "3b2003f7452109f825e10ee3fa5c242655471acc4e82552ec97196a24f4804b3"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "cabinet-meeting-conflict-decision",
+          "decision_id": "CD-20261208-01",
+          "meeting_id": "MEET-2026-1208-1400",
+          "at": "2026-12-08T13:45:00+08:00",
+          "cabinet_id": "WC-01",
+          "independent_cabinet_only": true,
+          "witness_id": "WIT-LIN-01",
+          "served": [
+            {
+              "request": "P-A 会前领用 RV-101 关联早期存样 E-01",
+              "outbound_id": "OUT-20261208-0001",
+              "volume_ml": 12.0,
+              "exit_id": "EXIT-NORMAL-01"
+            }
+          ],
+          "deferred_or_denied": [
+            {
+              "request": "双方共签的 RV-102/J-02 当日独立延时复验",
+              "freeze_id": "FZ-RV102-J02",
+              "sample_id": "JWS-02",
+              "reason": "共签完成于会前 24 分钟，独立比色/复核台无法在 14:00 会期内完成；J-02 含指定 L-B-1 原批最低 8mL，不得用近似预测色取消"
+            }
+          ],
+          "retain_until": "2026-12-09T18:00:00+08:00",
+          "rationale": "唯一独立见证柜可分隔实物但不能同时压缩会期；本次只放行范围清楚、普通合格且无后续原批需求的 E-01；J-02 今日不再向任何第三方放行，保留至次日 18:00"
+        },
+        "prev_hash": "3b2003f7452109f825e10ee3fa5c242655471acc4e82552ec97196a24f4804b3"
+      },
+      "hash": "397321590eaddf102fedd4511d78f62df4afd6faa2b433dad69dc4e783f4ebf3"
+    },
+    {
+      "body": {
+        "record": {
+          "kind": "witness-shift-handover",
+          "report": {
+            "handover_id": "HANDOVER-20261208-001",
+            "at": "2026-12-08T16:30:00+08:00",
+            "from_witness_id": "WIT-LIN-01",
+            "to_witness_id": "WIT-ZHOU-02",
+            "cabinet_id": "WC-01",
+            "outbound_record_count": 1,
+            "outbound_ledger_tip": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+            "outbound_chain_ok": true,
+            "outbound_chain_message": "ok",
+            "active_freezes": [
+              {
+                "freeze_id": "FZ-RV102-J02",
+                "case_id": "CASE-DYE-2026-1208-WITNESS",
+                "sample_id": "JWS-02",
+                "legal_basis_id": "LB-J02-JOINT-DELAYED-RECHECK",
+                "basis_kind": "joint_co_sign_release",
+                "basis_text": "P-A 与生产处 P-B 双方共签，J-02 作为共同委托最低 8mL 留样，次日独立延时复验；RV-102 争议仍需 T-02/L-B-1 指定原批。",
+                "principal_ids": [
+                  "P-A",
+                  "P-B"
+                ],
+                "witness_id": "WIT-LIN-01",
+                "custodian_id": "KEEPER-WC01",
+                "created_at": "2026-12-08T13:36:00+08:00",
+                "meeting_id": "MEET-2026-1208-1400",
+                "minimum_retain_ml": 8.0,
+                "retain_until": "2026-12-09T18:00:00+08:00",
+                "status": "frozen",
+                "released_ml": 0.0,
+                "outbound_ids": [],
+                "released_at": null
+              }
+            ],
+            "released_freezes": [
+              {
+                "freeze_id": "FZ-RV101-E01",
+                "case_id": "CASE-DYE-2026-1208-WITNESS",
+                "sample_id": "EWS-01",
+                "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+                "basis_kind": "authorized_collection",
+                "basis_text": "有权方 P-A 凭早期存样领用文书、身份凭据和普通合格留样核验，可在会前经正常出口领取 E-01；该样无后续指定原批使用需求。",
+                "principal_ids": [
+                  "P-A"
+                ],
+                "witness_id": "WIT-LIN-01",
+                "custodian_id": "KEEPER-WC01",
+                "created_at": "2026-12-08T09:05:00+08:00",
+                "meeting_id": "MEET-2026-1208-1400",
+                "minimum_retain_ml": 0.0,
+                "retain_until": "2026-12-08T14:30:00+08:00",
+                "status": "released",
+                "released_ml": 12.0,
+                "outbound_ids": [
+                  "OUT-20261208-0001"
+                ],
+                "released_at": "2026-12-08T13:42:00+08:00"
+              }
+            ],
+            "conflict_decisions": [
+              {
+                "decision_id": "CD-20261208-01",
+                "meeting_id": "MEET-2026-1208-1400",
+                "at": "2026-12-08T13:45:00+08:00",
+                "cabinet_id": "WC-01",
+                "independent_cabinet_only": true,
+                "witness_id": "WIT-LIN-01",
+                "served": [
+                  {
+                    "request": "P-A 会前领用 RV-101 关联早期存样 E-01",
+                    "outbound_id": "OUT-20261208-0001",
+                    "volume_ml": 12.0,
+                    "exit_id": "EXIT-NORMAL-01"
+                  }
+                ],
+                "deferred_or_denied": [
+                  {
+                    "request": "双方共签的 RV-102/J-02 当日独立延时复验",
+                    "freeze_id": "FZ-RV102-J02",
+                    "sample_id": "JWS-02",
+                    "reason": "共签完成于会前 24 分钟，独立比色/复核台无法在 14:00 会期内完成；J-02 含指定 L-B-1 原批最低 8mL，不得用近似预测色取消"
+                  }
+                ],
+                "retain_until": "2026-12-09T18:00:00+08:00",
+                "rationale": "唯一独立见证柜可分隔实物但不能同时压缩会期；本次只放行范围清楚、普通合格且无后续原批需求的 E-01；J-02 今日不再向任何第三方放行，保留至次日 18:00"
+              }
+            ],
+            "audit_tip": "397321590eaddf102fedd4511d78f62df4afd6faa2b433dad69dc4e783f4ebf3"
+          }
+        },
+        "prev_hash": "397321590eaddf102fedd4511d78f62df4afd6faa2b433dad69dc4e783f4ebf3"
+      },
+      "hash": "8993d0a97abe5216545c2a9eb7daed9fa21189054b96e7518356d6992469ee91"
+    }
+  ]
+}

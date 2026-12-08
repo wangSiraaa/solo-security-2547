@@ -1,0 +1,9 @@
+Control: both ordinary signed checks use the named available batch.
+Traceback (most recent call last):
+  File "/workspace/.worktrees/old-point/known_issues/shared_base.py", line 24, in <module>
+    check_contract()
+  File "/workspace/.worktrees/old-point/known_issues/shared_base.py", line 18, in check_contract
+    assert observed <= {"BL-07"}, (
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: UNAGREED_BASE_BATCH: a signed shared-batch order cannot draw a replacement batch
+contract_exit=1

@@ -18,6 +18,21 @@ BASE_VOLUME_ML = 50.0
 BASE_LOT_VOLUME_ML = 250.0
 # 虚构强度衰减常数：5°C 等效小时 -> 染料强度保留率
 STRENGTH_TAU_EQH = 1200.0
+EPS_ML = 1e-9
+
+
+class BaseLotShortage(RuntimeError):
+    """指定原批不足以完成下一张色样，且承诺不允许静默换批。"""
+
+    def __init__(self, order_id: str, requested_lot: str,
+                 required_ml: float, remaining_ml: float):
+        super().__init__(
+            f"{order_id}：指定基液 {requested_lot} 不足 "
+            f"（需 {required_ml:g}mL，余 {remaining_ml:g}mL）")
+        self.order_id = order_id
+        self.requested_lot = requested_lot
+        self.required_ml = required_ml
+        self.remaining_ml = remaining_ml
 
 
 def packet_for(world: dict, tube_id: str) -> dict:
@@ -90,6 +105,11 @@ class RecheckOrder:
     doses_used_ml: dict[str, float] = field(default_factory=dict)
     base_used_ml: float = 0.0
     verdict: str = ""
+    # 已签同批承诺默认沿用旧台的耗尽后兜底；新见证/同批案例显式置 False，
+    # 此时只能从 order.base_lot 支取，不足即阻断，不得把后批记成原批。
+    allow_base_substitution: bool = True
+    base_switch_authorization: str | None = None
+    authorized_base_lot: str | None = None
 
     def consume(self, doses: dict[str, float],
                 tube_stock: dict[str, float]) -> dict[str, float]:
@@ -112,22 +132,95 @@ class ExternalLab:
         self.source_tube: dict[str, str] = {}
         self.tube_colorant: dict[str, str] = {}
         self.tube_eqh: dict[str, float] = {}
-        # 两个复验单须共享的基液批次；耗尽后才启用 BL-08
+        # 两个复验单须共享的基液批次；耗尽后才启用 BL-08（仅旧兼容模式）
         self.base_lots = {"BL-07": BASE_LOT_VOLUME_ML, "BL-08": BASE_LOT_VOLUME_ML}
         self.base_ledger: list[dict] = []
+        # 同批新封容器的实物安排与库存变动；库存必须来自实物/封条，而非订单估算。
+        self.base_containers: dict[str, list[dict]] = {}
+        self.stock_movements: list[dict] = []
+
+    def arrange_same_lot_container(self, container_id: str, lot: str,
+                                   volume_ml: float, *, sealed_ref: str = "",
+                                   note: str = "") -> dict:
+        """登记库方为已确认承诺安排的同批密封容器，并增加该批实物余量。"""
+        if volume_ml <= 0:
+            raise ValueError("同批容器体积必须为正")
+        before = self.base_lots.get(lot, 0.0)
+        self.base_lots[lot] = before + volume_ml
+        container = {
+            "container_id": container_id,
+            "lot": lot,
+            "initial_ml": round(volume_ml, 6),
+            "remaining_ml": round(volume_ml, 6),
+            "sealed_ref": sealed_ref,
+        }
+        self.base_containers.setdefault(lot, []).append(container)
+        movement = {
+            "type": "same_lot_sealed_arrangement",
+            "container_id": container_id,
+            "lot": lot,
+            "ml": round(volume_ml, 6),
+            "balance_before_ml": round(before, 6),
+            "balance_after_ml": round(self.base_lots[lot], 6),
+            "sealed_ref": sealed_ref,
+            "note": note,
+        }
+        self.stock_movements.append(movement)
+        return movement
+
+    def _base_available(self, order: RecheckOrder) -> bool:
+        """下一色样所需 50mL 是否可按该单批次政策取得。"""
+        requested = order.base_lot
+        if self.base_lots.get(requested, 0.0) + EPS_ML >= BASE_VOLUME_ML:
+            return True
+        if order.authorized_base_lot and order.base_switch_authorization:
+            return (self.base_lots.get(order.authorized_base_lot, 0.0)
+                    + EPS_ML >= BASE_VOLUME_ML)
+        if not order.allow_base_substitution:
+            return False
+        # 旧复验台兼容路径：原批耗尽后按既有演示切到 BL-08。
+        return self.base_lots.get("BL-08", 0.0) + EPS_ML >= BASE_VOLUME_ML
 
     def _draw_base(self, order: RecheckOrder) -> str:
-        """每张色样先取共享批次 BL-07，余量不足才换 BL-08，逐笔记账。"""
-        if self.base_lots["BL-07"] + 1e-9 >= BASE_VOLUME_ML:
-            lot = "BL-07"
+        """按订单批次政策取一张色样的基液，并逐笔记真实台账。
+
+        禁止换批时只允许支取 order.base_lot；不足则抛 BaseLotShortage。
+        兼容模式才允许原批不足时使用 BL-08，且台账同时保留 requested_lot，
+        绝不能把后批的 charged lot 伪装成签过承诺的原批。
+        """
+        requested_lot = order.base_lot
+        if self.base_lots.get(requested_lot, 0.0) + EPS_ML >= BASE_VOLUME_ML:
+            lot = requested_lot
+            substituted = False
+            authorization = None
+        elif order.authorized_base_lot and order.base_switch_authorization:
+            lot = order.authorized_base_lot
+            substituted = True
+            authorization = order.base_switch_authorization
+        elif not order.allow_base_substitution:
+            raise BaseLotShortage(
+                order.order_id, requested_lot, BASE_VOLUME_ML,
+                self.base_lots.get(requested_lot, 0.0))
         else:
             lot = "BL-08"
-        if self.base_lots[lot] + 1e-9 < BASE_VOLUME_ML:
+            substituted = True
+            authorization = order.base_switch_authorization
+            if self.base_lots[lot] + EPS_ML < BASE_VOLUME_ML:
+                raise ValueError(f"{order.order_id}：基液 {lot} 余量不足")
+        if self.base_lots[lot] + EPS_ML < BASE_VOLUME_ML:
             raise ValueError(f"{order.order_id}：基液 {lot} 余量不足")
         self.base_lots[lot] -= BASE_VOLUME_ML
         order.base_used_ml += BASE_VOLUME_ML
-        self.base_ledger.append(
-            {"order": order.order_id, "base_lot": lot, "ml": BASE_VOLUME_ML})
+        entry = {
+            "order": order.order_id,
+            "base_lot": lot,
+            "requested_lot": requested_lot,
+            "ml": BASE_VOLUME_ML,
+            "substituted": substituted,
+        }
+        if substituted:
+            entry["authorization_id"] = authorization
+        self.base_ledger.append(entry)
         return lot
 
     def receive(self, packets: dict[str, dict], eq_hours: dict[str, float],
@@ -168,6 +261,20 @@ class ExternalLab:
         nominal = self._strengths(tubes_by_colorant, worst=False)
         worst = self._strengths(tubes_by_colorant, worst=True)
         for strengths, tag in ((nominal, "nominal"), (worst, "worst-case")):
+            if not self._base_available(order):
+                order.status = "blocked"
+                if order.allow_base_substitution:
+                    order.verdict = (
+                        f"基液批次不足，兼容换批路径也无可用 {BASE_VOLUME_ML:g}mL；"
+                        f"已完成 {len(order.swatches)} 张色样，按真实耗量与台账保留")
+                else:
+                    remaining = self.base_lots.get(order.base_lot, 0.0)
+                    order.verdict = (
+                        f"指定原批 {order.base_lot} 仅剩 {remaining:g}mL，"
+                        f"不足下一张色样所需 {BASE_VOLUME_ML:g}mL；该承诺标记不得换批，"
+                        f"停止支取且不把后批记为 {order.base_lot}；"
+                        f"已完成 {len(order.swatches)} 张色样按真实台账保留")
+                return order
             self.tube_stock = order.consume(doses, self.tube_stock)
             lot = self._draw_base(order)
             lab = color.lab_of(doses, strengths)

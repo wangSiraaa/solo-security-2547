@@ -1,6 +1,10 @@
 """Mixing must preserve the batch accepted by two ordinary lab orders."""
 import contextlib
 import io
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from dye_archive.run_demo import run
 

@@ -1,0 +1,104 @@
+{
+  "old_worktree": "/workspace/.worktrees/old-point",
+  "commit": "bd8b5da",
+  "contract_script": "/workspace/.worktrees/old-point/known_issues/shared_base.py",
+  "contract_assertion": "second-round swatch base lots must be subset of {'BL-07'}",
+  "contract_passes": false,
+  "contract_error": null,
+  "observed_second_round_lots": [
+    "BL-07",
+    "BL-08"
+  ],
+  "bl07_initial_ml": 250.0,
+  "bl07_consumed_by_first_control_pair_ml": 200.0,
+  "bl07_remaining_at_start_of_second_pair_ml": 50.0,
+  "second_pair_ledger_trace": [
+    {
+      "position": 1,
+      "order": "RV-101",
+      "charged_lot": "BL-07",
+      "ml": 50.0,
+      "bl07_balance_before_ml": 50.0,
+      "bl07_balance_after_ml": 0.0,
+      "would_be_allowed_under_no_substitution": true
+    },
+    {
+      "position": 2,
+      "order": "RV-101",
+      "charged_lot": "BL-08",
+      "ml": 50.0,
+      "bl07_balance_before_ml": 0.0,
+      "bl07_balance_after_ml": 0.0,
+      "would_be_allowed_under_no_substitution": false
+    },
+    {
+      "position": 3,
+      "order": "RV-102",
+      "charged_lot": "BL-08",
+      "ml": 50.0,
+      "bl07_balance_before_ml": 0.0,
+      "bl07_balance_after_ml": 0.0,
+      "would_be_allowed_under_no_substitution": false
+    },
+    {
+      "position": 4,
+      "order": "RV-102",
+      "charged_lot": "BL-08",
+      "ml": 50.0,
+      "bl07_balance_before_ml": 0.0,
+      "bl07_balance_after_ml": 0.0,
+      "would_be_allowed_under_no_substitution": false
+    }
+  ],
+  "first_silent_replacement": {
+    "second_ledger_position": 2,
+    "entry": {
+      "order": "RV-101",
+      "base_lot": "BL-08",
+      "ml": 50.0
+    },
+    "original_bl07_remaining_before_draw_ml": 0.0
+  },
+  "original_lot_draw_count_all_rounds": 5,
+  "replacement_lot_draw_count": 3,
+  "base_lots_remaining_from_old_run": {
+    "BL-07": 0.0,
+    "BL-08": 100.0
+  },
+  "dye_remaining_from_old_run": {
+    "A": 15.040000000000006,
+    "B": 12.68
+  },
+  "stdout_tail": [
+    "",
+    "RV-101 -> 办结通过：名义与最坏允许变化两张色样 ΔE00 均 ≤ 1.5，按实际混色与耗量通过",
+    "  色样 nominal    量化后剂量={'A': 0.24, 'B': 0.42} 基液批次=BL-07 ΔE00=0.970 -> 过",
+    "  色样 worst-case 量化后剂量={'A': 0.24, 'B': 0.42} 基液批次=BL-08 ΔE00=1.259 -> 过",
+    "  实际耗量 染料={'A': 0.48, 'B': 0.84} 本单基液=100.0mL",
+    "",
+    "RV-102 -> 办结拒收：worst-case 色样超出已签色差限 ΔE00 1.5，按实际混色与耗量拒收",
+    "  色样 nominal    量化后剂量={'A': 0.5, 'B': 0.42} 基液批次=BL-08 ΔE00=0.545 -> 过",
+    "  色样 worst-case 量化后剂量={'A': 0.5, 'B': 0.42} 基液批次=BL-08 ΔE00=1.700 -> 超差",
+    "  实际耗量 染料={'A': 1.0, 'B': 0.84} 本单基液=100.0mL",
+    "",
+    "共享基液逐笔台账：",
+    "  RV-101 <- BL-07 50.0mL",
+    "  RV-101 <- BL-07 50.0mL",
+    "  RV-102 <- BL-07 50.0mL",
+    "  RV-102 <- BL-07 50.0mL",
+    "  RV-101 <- BL-07 50.0mL",
+    "  RV-101 <- BL-08 50.0mL",
+    "  RV-102 <- BL-08 50.0mL",
+    "  RV-102 <- BL-08 50.0mL",
+    "批次余量：BL-07=0.0mL，BL-08=100.0mL；A 余 15.04mL，B 余 12.68mL",
+    "",
+    "==============================================================================",
+    "5. 封存件防拆/误贴核验演示",
+    "==============================================================================",
+    "未改动履历核源：{'ok': True, 'problems': []}",
+    "改写一个已封读数后核源：{'ok': False, 'problems': ['probes：自身哈希不符（封存件被改动）']}",
+    "误贴他管真实回单核源：{'ok': False, 'problems': ['回单 T-LOG-04 绑定 T-07，不是本管 T-04', '回单 T-LOG-04 时段与交接段不一致']}",
+    "",
+    "完整结构化结果已写入 demo_result.json"
+  ]
+}

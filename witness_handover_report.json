@@ -1,0 +1,128 @@
+{
+  "handover": {
+    "handover_id": "HANDOVER-20261208-001",
+    "at": "2026-12-08T16:30:00+08:00",
+    "from_witness_id": "WIT-LIN-01",
+    "to_witness_id": "WIT-ZHOU-02",
+    "cabinet_id": "WC-01",
+    "outbound_record_count": 1,
+    "outbound_ledger_tip": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+    "outbound_chain_ok": true,
+    "outbound_chain_message": "ok",
+    "active_freezes": [
+      {
+        "freeze_id": "FZ-RV102-J02",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "JWS-02",
+        "legal_basis_id": "LB-J02-JOINT-DELAYED-RECHECK",
+        "basis_kind": "joint_co_sign_release",
+        "basis_text": "P-A 与生产处 P-B 双方共签，J-02 作为共同委托最低 8mL 留样，次日独立延时复验；RV-102 争议仍需 T-02/L-B-1 指定原批。",
+        "principal_ids": [
+          "P-A",
+          "P-B"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T13:36:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 8.0,
+        "retain_until": "2026-12-09T18:00:00+08:00",
+        "status": "frozen",
+        "released_ml": 0.0,
+        "outbound_ids": [],
+        "released_at": null
+      }
+    ],
+    "released_freezes": [
+      {
+        "freeze_id": "FZ-RV101-E01",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "legal_basis_id": "LB-E01-AUTHORIZED-COLLECTION",
+        "basis_kind": "authorized_collection",
+        "basis_text": "有权方 P-A 凭早期存样领用文书、身份凭据和普通合格留样核验，可在会前经正常出口领取 E-01；该样无后续指定原批使用需求。",
+        "principal_ids": [
+          "P-A"
+        ],
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "created_at": "2026-12-08T09:05:00+08:00",
+        "meeting_id": "MEET-2026-1208-1400",
+        "minimum_retain_ml": 0.0,
+        "retain_until": "2026-12-08T14:30:00+08:00",
+        "status": "released",
+        "released_ml": 12.0,
+        "outbound_ids": [
+          "OUT-20261208-0001"
+        ],
+        "released_at": "2026-12-08T13:42:00+08:00"
+      }
+    ],
+    "conflict_decisions": [
+      {
+        "decision_id": "CD-20261208-01",
+        "meeting_id": "MEET-2026-1208-1400",
+        "at": "2026-12-08T13:45:00+08:00",
+        "cabinet_id": "WC-01",
+        "independent_cabinet_only": true,
+        "witness_id": "WIT-LIN-01",
+        "served": [
+          {
+            "request": "P-A 会前领用 RV-101 关联早期存样 E-01",
+            "outbound_id": "OUT-20261208-0001",
+            "volume_ml": 12.0,
+            "exit_id": "EXIT-NORMAL-01"
+          }
+        ],
+        "deferred_or_denied": [
+          {
+            "request": "双方共签的 RV-102/J-02 当日独立延时复验",
+            "freeze_id": "FZ-RV102-J02",
+            "sample_id": "JWS-02",
+            "reason": "共签完成于会前 24 分钟，独立比色/复核台无法在 14:00 会期内完成；J-02 含指定 L-B-1 原批最低 8mL，不得用近似预测色取消"
+          }
+        ],
+        "retain_until": "2026-12-09T18:00:00+08:00",
+        "rationale": "唯一独立见证柜可分隔实物但不能同时压缩会期；本次只放行范围清楚、普通合格且无后续原批需求的 E-01；J-02 今日不再向任何第三方放行，保留至次日 18:00"
+      }
+    ],
+    "audit_tip": "397321590eaddf102fedd4511d78f62df4afd6faa2b433dad69dc4e783f4ebf3"
+  },
+  "outbound_reconciliation": {
+    "ledger_path": "/workspace/witness_outbound.jsonl",
+    "chain_ok": true,
+    "chain_message": "ok",
+    "record_count": 1,
+    "tip": "ec1e993f921813f6e85b6ba5a53c12f74664407840808671366a70e2c8691231",
+    "filters": {
+      "sample_id": "EWS-01",
+      "freeze_id": "FZ-RV101-E01"
+    },
+    "found_records": [
+      {
+        "outbound_id": "OUT-20261208-0001",
+        "route": "separate_scopes",
+        "freeze_id": "FZ-RV101-E01",
+        "case_id": "CASE-DYE-2026-1208-WITNESS",
+        "sample_id": "EWS-01",
+        "source_tube": "T-01",
+        "designated_lot": "L-A-1",
+        "recipient_id": "P-A",
+        "recipient_name": "甲方有权申请人（早期存样受领人）",
+        "volume_ml": 12.0,
+        "exit_id": "EXIT-NORMAL-01",
+        "exit_kind": "normal_exit",
+        "witness_id": "WIT-LIN-01",
+        "custodian_id": "KEEPER-WC01",
+        "released_at": "2026-12-08T13:42:00+08:00",
+        "note": "路线A：先确证 E-01=12mL 与 J-02=10mL 已在唯一见证柜内分托盘隔离；按 E-01 各自范围全额实释，P-A 经 EXIT-NORMAL-01 领取"
+      }
+    ]
+  },
+  "audit_reload": {
+    "chain_ok": true,
+    "message": "ok",
+    "record_count": 17,
+    "tip": "8993d0a97abe5216545c2a9eb7daed9fa21189054b96e7518356d6992469ee91"
+  }
+}
